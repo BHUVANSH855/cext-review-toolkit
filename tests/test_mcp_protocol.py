@@ -30,3 +30,16 @@ def test_mcp_server_exposes_cext_health() -> None:
     names = {tool.name for tool in result.tools}
 
     assert "cext_health" in names
+
+
+def test_mcp_server_exposes_review_tools() -> None:
+    result = asyncio.run(_list_tools())
+
+    names = {tool.name for tool in result.tools}
+
+    assert {
+        "cext_health",
+        "list_scanners",
+        "scanner_catalog",
+        "review_extension",
+    }.issubset(names)

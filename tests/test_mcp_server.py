@@ -43,6 +43,7 @@ def test_list_scanners_returns_registered_scanners() -> None:
         "refcounts",
         "resource_lifecycle",
         "type_slots",
+        "version_compat",
     ]
 
 
@@ -64,6 +65,7 @@ def test_review_extension_rejects_unknown_scanner() -> None:
     else:
         raise AssertionError("Expected ValueError")
 
+
 def test_scanner_catalog_contains_core_scanners() -> None:
     catalog = server.scanner_catalog()
 
@@ -79,4 +81,13 @@ def test_scanner_catalog_contains_core_scanners() -> None:
         "refcounts",
         "resource_lifecycle",
         "type_slots",
+        "version_compat",
     }
+
+    version_compat = next(
+        item
+        for item in catalog
+        if item["name"] == "version_compat"
+    )
+
+    assert version_compat["requires_options"] == ["min_python"]

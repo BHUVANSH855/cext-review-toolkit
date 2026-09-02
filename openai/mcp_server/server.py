@@ -68,8 +68,8 @@ def list_scanners() -> list[str]:
 
 
 @mcp.tool()
-def scanner_catalog() -> list[dict[str, str]]:
-    """Describe scanners available through the review toolkit."""
+def scanner_catalog() -> list[dict[str, object]]:
+    """Describe scanners and their capabilities."""
     return list_scanner_info()
 
 
@@ -77,12 +77,18 @@ def scanner_catalog() -> list[dict[str, str]]:
 def review_extension(
     target: str,
     scanners: list[str] | None = None,
+    min_python: str | None = None,
 ) -> dict[str, Any]:
     """Discover a C extension project and run selected review scanners."""
     normalized_target = _validate_target(target)
 
     discovery = review_engine.discover_extension(normalized_target)
-    results = run_scanners(normalized_target, scanners)
+
+    results = run_scanners(
+        normalized_target,
+        scanners,
+        min_python=min_python,
+    )
 
     return {
         "toolkit": "cext-review-toolkit",

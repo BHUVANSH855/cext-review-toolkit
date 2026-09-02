@@ -50,7 +50,7 @@ def test_review_engine_output_is_json_serializable(monkeypatch):
     monkeypatch.setattr(
         review_engine,
         "run_scanner",
-        lambda name, target: scanner,
+        lambda name, target, **kwargs: scanner,
     )
 
     result = review_engine.review(".")

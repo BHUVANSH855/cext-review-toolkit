@@ -28,6 +28,8 @@ def available_scanners() -> list[str]:
 def run_scanners(
     target: str,
     scanners: list[str] | None = None,
+    *,
+    min_python: str | None = None,
 ) -> dict[str, dict[str, Any]]:
     """Run the selected scanners for a target."""
     selected = scanners or available_scanners()
@@ -39,6 +41,10 @@ def run_scanners(
         )
 
     return {
-        name: review_engine.run_scanner(name, target)
+        name: review_engine.run_scanner(
+            name,
+            target,
+            min_python=min_python,
+        )
         for name in selected
     }

@@ -30,6 +30,7 @@ EXPECTED_SCANNERS = {
     "refcounts",
     "resource_lifecycle",
     "type_slots",
+    "version_compat",
 }
 
 
@@ -68,3 +69,13 @@ def test_review_extension_runs_multiple_selected_scanners() -> None:
         "null_checks",
         "type_slots",
     }
+
+
+def test_review_extension_passes_min_python_to_version_compat() -> None:
+    result = review_extension(
+        str(FIXTURE),
+        ["version_compat"],
+        min_python="3.9",
+    )
+
+    assert set(result["scanners"]) == {"version_compat"}

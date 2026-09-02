@@ -8,6 +8,7 @@ class ScannerInfo:
     name: str
     description: str
     category: str
+    requires_options: tuple[str, ...] = ()
 
 
 SCANNERS = {
@@ -73,21 +74,29 @@ SCANNERS = {
     ),
     "type_slots": ScannerInfo(
         name="type_slots",
-        description=(
-            "Analyze CPython type definitions and slot correctness."
-        ),
+        description="Analyze CPython type definitions and slot correctness.",
         category="type-safety",
+    ),
+    "version_compat": ScannerInfo(
+        name="version_compat",
+        description=(
+            "Check CPython API usage against deprecated/removed APIs "
+            "and version guards."
+        ),
+        category="compatibility",
+        requires_options=("min_python",),
     ),
 }
 
 
-def list_scanner_info() -> list[dict[str, str]]:
+def list_scanner_info() -> list[dict[str, object]]:
     """Return metadata for all scanners currently exposed through MCP."""
     return [
         {
             "name": info.name,
             "description": info.description,
             "category": info.category,
+            "requires_options": list(info.requires_options),
         }
         for info in sorted(
             SCANNERS.values(),

@@ -23,6 +23,7 @@ SCANNERS = {
     "refcounts": SCRIPTS_DIR / "scan_refcounts.py",
     "resource_lifecycle": SCRIPTS_DIR / "scan_resource_lifecycle.py",
     "type_slots": SCRIPTS_DIR / "scan_type_slots.py",
+    "version_compat": SCRIPTS_DIR / "scan_version_compat.py",
 }
 
 
@@ -54,15 +55,29 @@ def discover_extension(target: str) -> dict[str, Any]:
     return data
 
 
-def run_scanner(name: str, target: str) -> dict[str, Any]:
+def run_scanner(
+    name: str,
+    target: str,
+    *,
+    min_python: str | None = None,
+) -> dict[str, Any]:
     """Run one scanner and return its JSON result."""
     script = SCANNERS.get(name)
 
     if script is None:
         raise ValueError(f"Unknown scanner: {name}")
 
+    command = [
+        sys.executable,
+        str(script),
+        target,
+    ]
+
+    if name == "version_compat" and min_python:
+        command.extend(["--min-python", min_python])
+
     result = subprocess.run(
-        [sys.executable, str(script), target],
+        command,
         capture_output=True,
         text=True,
         check=False,
@@ -86,6 +101,7 @@ def review(
     target: str,
     *,
     scanners: list[str] | None = None,
+    min_python: str | None = None,
 ) -> dict[str, Any]:
     """Run discovery and the requested scanners."""
     discovery = discover_extension(target)
@@ -95,7 +111,11 @@ def review(
     results: dict[str, Any] = {}
 
     for name in selected:
-        results[name] = run_scanner(name, target)
+        results[name] = run_scanner(
+            name,
+            target,
+            min_python=min_python,
+        )
 
     return {
         "toolkit": "cext-review-toolkit",
