@@ -15,10 +15,14 @@ SCRIPTS_DIR = PLUGIN_ROOT / "scripts"
 
 SCANNERS = {
     "error_paths": SCRIPTS_DIR / "scan_error_paths.py",
+    "format_strings": SCRIPTS_DIR / "scan_format_strings.py",
     "gil_usage": SCRIPTS_DIR / "scan_gil_usage.py",
     "module_state": SCRIPTS_DIR / "scan_module_state.py",
     "null_checks": SCRIPTS_DIR / "scan_null_checks.py",
+    "pyerr_clear": SCRIPTS_DIR / "scan_pyerr_clear.py",
     "refcounts": SCRIPTS_DIR / "scan_refcounts.py",
+    "resource_lifecycle": SCRIPTS_DIR / "scan_resource_lifecycle.py",
+    "type_slots": SCRIPTS_DIR / "scan_type_slots.py",
 }
 
 

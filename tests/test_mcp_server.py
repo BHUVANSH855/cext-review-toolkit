@@ -35,11 +35,16 @@ def test_cext_health_rejects_empty_target() -> None:
 def test_list_scanners_returns_registered_scanners() -> None:
     assert server.list_scanners() == [
         "error_paths",
+        "format_strings",
         "gil_usage",
         "module_state",
         "null_checks",
+        "pyerr_clear",
         "refcounts",
+        "resource_lifecycle",
+        "type_slots",
     ]
+
 
 def test_review_extension_rejects_unknown_scanner() -> None:
     fixture = (
