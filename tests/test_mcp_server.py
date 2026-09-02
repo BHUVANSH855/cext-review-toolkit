@@ -63,3 +63,20 @@ def test_review_extension_rejects_unknown_scanner() -> None:
         assert "Unknown scanner(s): does_not_exist" in str(exc)
     else:
         raise AssertionError("Expected ValueError")
+
+def test_scanner_catalog_contains_core_scanners() -> None:
+    catalog = server.scanner_catalog()
+
+    names = {item["name"] for item in catalog}
+
+    assert names == {
+        "error_paths",
+        "format_strings",
+        "gil_usage",
+        "module_state",
+        "null_checks",
+        "pyerr_clear",
+        "refcounts",
+        "resource_lifecycle",
+        "type_slots",
+    }

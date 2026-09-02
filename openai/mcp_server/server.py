@@ -24,6 +24,7 @@ for path in (REPO_ROOT, SCRIPTS_DIR, MCP_SERVER_DIR):
 
 import review_engine  # noqa: E402
 
+from scanner_catalog import list_scanner_info  # noqa: E402
 from scanner_registry import (  # noqa: E402
     available_scanners,
     run_scanners,
@@ -64,6 +65,12 @@ def cext_health(target: str) -> dict[str, Any]:
 def list_scanners() -> list[str]:
     """List scanners available to the review toolkit."""
     return available_scanners()
+
+
+@mcp.tool()
+def scanner_catalog() -> list[dict[str, str]]:
+    """Describe scanners available through the review toolkit."""
+    return list_scanner_info()
 
 
 @mcp.tool()
