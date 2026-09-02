@@ -14,6 +14,10 @@ PLUGIN_ROOT = Path(__file__).resolve().parent.parent
 SCRIPTS_DIR = PLUGIN_ROOT / "scripts"
 
 SCANNERS = {
+    "error_paths": SCRIPTS_DIR / "scan_error_paths.py",
+    "gil_usage": SCRIPTS_DIR / "scan_gil_usage.py",
+    "module_state": SCRIPTS_DIR / "scan_module_state.py",
+    "null_checks": SCRIPTS_DIR / "scan_null_checks.py",
     "refcounts": SCRIPTS_DIR / "scan_refcounts.py",
 }
 

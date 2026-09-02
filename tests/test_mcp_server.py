@@ -1,28 +1,15 @@
 from __future__ import annotations
 
-import importlib.util
+import sys
 from pathlib import Path
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-SERVER_PATH = REPO_ROOT / "openai" / "mcp_server" / "server.py"
 
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
 
-def load_server():
-    spec = importlib.util.spec_from_file_location(
-        "cext_mcp_server",
-        SERVER_PATH,
-    )
-
-    if spec is None or spec.loader is None:
-        raise RuntimeError(f"Unable to load {SERVER_PATH}")
-
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
-
-
-server = load_server()
+from openai.mcp_server import server
 
 
 def test_cext_health_rejects_missing_target() -> None:
@@ -41,5 +28,33 @@ def test_cext_health_rejects_empty_target() -> None:
         server.cext_health("")
     except ValueError as exc:
         assert "non-empty path" in str(exc)
+    else:
+        raise AssertionError("Expected ValueError")
+
+
+def test_list_scanners_returns_registered_scanners() -> None:
+    assert server.list_scanners() == [
+        "error_paths",
+        "gil_usage",
+        "module_state",
+        "null_checks",
+        "refcounts",
+    ]
+
+def test_review_extension_rejects_unknown_scanner() -> None:
+    fixture = (
+        REPO_ROOT
+        / "tests"
+        / "fixtures"
+        / "simple_extension"
+    )
+
+    try:
+        server.review_extension(
+            str(fixture),
+            ["does_not_exist"],
+        )
+    except ValueError as exc:
+        assert "Unknown scanner(s): does_not_exist" in str(exc)
     else:
         raise AssertionError("Expected ValueError")
